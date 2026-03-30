@@ -54,20 +54,23 @@ but useful for people who use screen readers */
 body {
     background: var(--bg-color) !important;
     color: var(--text-color) !important;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .todoapp {
     background: var(--app-bg) !important;
     box-shadow: 0 2px 4px 0 var(--shadow-color),
                 0 25px 50px 0 var(--shadow-color) !important;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .new-todo {
     background: var(--input-bg) !important;
     color: var(--text-color) !important;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .new-todo::placeholder {
@@ -76,17 +79,17 @@ body {
 
 .main {
     border-top: 1px solid var(--border-color) !important;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .todo-list li {
     border-bottom: 1px solid var(--border-color) !important;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .todo-list li label {
     color: var(--text-color) !important;
-    transition: color 0.3s ease;
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .todo-list li.completed label {
@@ -101,7 +104,8 @@ body {
 .footer {
     border-top: 1px solid var(--border-color) !important;
     color: var(--text-color) !important;
-    transition: border-color 0.3s ease, color 0.3s ease;
+    transition: border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .footer:before {
@@ -110,20 +114,70 @@ body {
                 0 9px 1px -3px var(--shadow-color),
                 0 16px 0 -6px var(--footer-shadow),
                 0 17px 2px -6px var(--shadow-color) !important;
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filters a {
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark-theme .filters a {
+    color: #b0b0b0 !important;
+}
+
+.dark-theme .filters a.selected {
+    border-color: rgba(255, 107, 107, 0.4) !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-theme .filters a:hover {
+    border-color: rgba(255, 107, 107, 0.2) !important;
+}
+
+.dark-theme .clear-completed {
+    color: #b0b0b0 !important;
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark-theme .clear-completed:hover {
+    color: #e0e0e0 !important;
 }
 
 .edit {
     background: var(--app-bg) !important;
     color: var(--text-color) !important;
     border: 1px solid var(--border-color) !important;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Info footer styling */
+.info {
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark-theme .info {
+    color: #666 !important;
+}
+
+.dark-theme .info a {
+    color: #888 !important;
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark-theme .info a:hover {
+    color: #bbb !important;
 }
 
 /* Dark theme specific adjustments */
+.todoapp h1 {
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .dark-theme .todoapp h1 {
     color: #ff6b6b !important;
-    transition: color 0.3s ease;
 }
 
 .dark-theme .toggle-all + label:before {
