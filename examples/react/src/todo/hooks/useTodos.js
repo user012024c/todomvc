@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { todoApi, TodoApiError } from '../services/todoApi';
+import { nanoid } from '../reducer';
 import { SET_LOADING, SET_ERROR, SET_TODOS, ADD_TODO_SUCCESS, UPDATE_TODO_SUCCESS, REMOVE_TODO_SUCCESS, TOGGLE_ALL, REMOVE_COMPLETED_ITEMS } from '../constants';
 
 export const useTodos = (dispatch) => {
@@ -25,7 +26,9 @@ export const useTodos = (dispatch) => {
         dispatch({ type: SET_LOADING, payload: true });
         try {
             const newTodo = await todoApi.createTodo(title);
-            dispatch({ type: ADD_TODO_SUCCESS, payload: newTodo });
+            // JSONPlaceholder always returns id: 201 for new todos,
+            // causing duplicate id collisions. Generate a unique local id instead.
+            dispatch({ type: ADD_TODO_SUCCESS, payload: { ...newTodo, id: nanoid() } });
         } catch (error) {
             handleApiError(error);
         }
