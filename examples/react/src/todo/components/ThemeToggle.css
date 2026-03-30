@@ -1,44 +1,231 @@
-.theme-toggle {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    color: inherit;
-    opacity: 0.7;
-}
-
-.theme-toggle:hover {
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.1);
-}
-
-.dark-theme .theme-toggle:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.theme-toggle:active {
-    transform: scale(0.95);
-}
-
-.theme-toggle-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.3s ease;
-}
-
-.theme-toggle:hover .theme-toggle-icon {
-    transform: rotate(15deg);
-}
-
+/* ===== Header layout ===== */
 .header-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
+}
+
+/* ===== Toggle button reset ===== */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:focus-visible .toggle-track {
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.6);
+}
+
+/* ===== Track (pill background) ===== */
+.toggle-track {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle.light .toggle-track {
+    background: linear-gradient(135deg, #89CFF0, #54a0ff);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.theme-toggle.dark .toggle-track {
+    background: linear-gradient(135deg, #1a1a40, #2d2b55);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Thumb (sun / moon knob) ===== */
+.toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.theme-toggle.light .toggle-thumb {
+    transform: translateX(0);
+    background: linear-gradient(135deg, #ffd700, #ffb347);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6),
+                0 0 20px rgba(255, 183, 71, 0.3);
+}
+
+.theme-toggle.dark .toggle-thumb {
+    transform: translateX(28px);
+    background: linear-gradient(135deg, #e8e8e8, #c0c0c0);
+    box-shadow: 0 0 6px rgba(200, 200, 255, 0.4),
+                0 0 16px rgba(200, 200, 255, 0.15);
+}
+
+/* Hover glow */
+.theme-toggle:hover.light .toggle-thumb {
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.8),
+                0 0 28px rgba(255, 183, 71, 0.4);
+}
+
+.theme-toggle:hover.dark .toggle-thumb {
+    box-shadow: 0 0 10px rgba(200, 200, 255, 0.6),
+                0 0 24px rgba(200, 200, 255, 0.25);
+}
+
+/* Active press */
+.theme-toggle:active .toggle-thumb {
+    transition-duration: 0.15s;
+    width: 26px;
+}
+
+.theme-toggle:active.dark .toggle-thumb {
+    transform: translateX(24px);
+}
+
+/* ===== Moon craters (visible in dark mode) ===== */
+.crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.12);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle.light .crater {
+    opacity: 0;
+}
+
+.theme-toggle.dark .crater {
+    opacity: 1;
+}
+
+.crater-1 {
+    width: 6px;
+    height: 6px;
+    top: 5px;
+    left: 10px;
+}
+
+.crater-2 {
+    width: 4px;
+    height: 4px;
+    top: 12px;
+    left: 5px;
+}
+
+/* ===== Stars (visible in dark mode) ===== */
+.toggle-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.theme-toggle.light .toggle-star {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.theme-toggle.dark .toggle-star {
+    opacity: 1;
+    transform: scale(1);
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.star-1 {
+    width: 3px;
+    height: 3px;
+    top: 7px;
+    left: 10px;
+    animation-delay: 0s;
+}
+
+.star-2 {
+    width: 2px;
+    height: 2px;
+    top: 16px;
+    left: 16px;
+    animation-delay: 0.4s;
+}
+
+.star-3 {
+    width: 2px;
+    height: 2px;
+    top: 10px;
+    left: 22px;
+    animation-delay: 0.8s;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ===== Sun rays (visible in light mode) ===== */
+.toggle-ray {
+    position: absolute;
+    border-radius: 2px;
+    background: rgba(255, 215, 0, 0.5);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.theme-toggle.light .toggle-ray {
+    opacity: 1;
+    animation: ray-pulse 2s ease-in-out infinite alternate;
+}
+
+.theme-toggle.dark .toggle-ray {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.ray-1 {
+    width: 6px;
+    height: 2px;
+    top: 6px;
+    left: 28px;
+    animation-delay: 0s;
+}
+
+.ray-2 {
+    width: 2px;
+    height: 6px;
+    top: 18px;
+    left: 32px;
+    animation-delay: 0.3s;
+}
+
+.ray-3 {
+    width: 5px;
+    height: 2px;
+    top: 20px;
+    left: 38px;
+    animation-delay: 0.6s;
+}
+
+.ray-4 {
+    width: 2px;
+    height: 5px;
+    top: 4px;
+    left: 38px;
+    animation-delay: 0.9s;
+}
+
+@keyframes ray-pulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
 }
